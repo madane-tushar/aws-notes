@@ -21,3 +21,21 @@ EBS is block-level storage that you attach to an EC2 instance, like a hard disk 
 - **EBS:** attached to one EC2 instance, used for the OS and databases.
 - **S3:** object storage for files and backups, accessed over the internet.
 - **EFS:** shared file system that many EC2 instances can use at the same time.
+
+## EC2 (Elastic Compute Cloud)
+EC2 gives you virtual servers (instances) in the cloud. You choose the operating system, CPU, memory, and storage, and pay for what you use.
+
+- **AMI:** a template with the operating system and software used to launch an instance.
+- **Instance type:** the hardware size, for example general purpose (t3, m5), compute optimized (c5), or memory optimized (r5).
+- **Key pair:** used to connect to a Linux instance over SSH.
+- **Security group:** a virtual firewall that controls inbound and outbound traffic for an instance.
+- **EBS volume:** the disk attached to the instance (see the EBS section above).
+
+### Pricing models
+- **On-Demand:** pay per second or hour, no commitment.
+- **Reserved Instances / Savings Plans:** commit for 1 or 3 years at a lower price.
+- **Spot:** unused capacity at a big discount, but AWS can take it back.
+
+### Stop vs terminate
+- **Stop:** the instance shuts down, and the EBS volume and its data stay.
+- **Terminate:** the instance is deleted, and the root EBS volume is deleted by default.
