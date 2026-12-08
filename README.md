@@ -1,41 +1,91 @@
-# AWS Notes
 
-Short notes on AWS services, written while studying cloud computing.
+# AWS Cloud Computing Notes
 
-## EBS (Elastic Block Store)
-EBS is block-level storage that you attach to an EC2 instance, like a hard disk for a virtual computer.
+## 1. EBS (Elastic Block Store)
 
-- Data persists after the instance is stopped.
-- A volume lives in a single Availability Zone, so the EC2 instance and the volume must be in the same AZ.
-- You can take snapshots (backups), which are stored in S3.
-- You can increase the volume size later, and you pay for the provisioned GB.
+EBS is block-level storage attached to an EC2 instance. It works like a hard disk for a virtual server.
 
-### Volume types
-| Type | Use case |
+### Features
+- Data persists after stopping an EC2 instance.
+- Each EBS volume belongs to one Availability Zone.
+- EC2 and EBS must be in the same AZ.
+- EBS snapshots are used for backups.
+- Volume size can be increased.
+- You pay for provisioned storage.
+
+### EBS Volume Types
+
+| Type | Use Case |
 |---|---|
-| gp3 / gp2 | General purpose, most common |
+| gp3 / gp2 | General-purpose storage |
 | io1 / io2 | High-performance databases |
-| st1 / sc1 | Large, low-cost HDD storage |
+| st1 | Throughput-intensive workloads |
+| sc1 | Infrequently accessed data |
 
 ### EBS vs S3 vs EFS
-- **EBS:** attached to one EC2 instance, used for the OS and databases.
-- **S3:** object storage for files and backups, accessed over the internet.
-- **EFS:** shared file system that many EC2 instances can use at the same time.
 
-## EC2 (Elastic Compute Cloud)
-EC2 gives you virtual servers (instances) in the cloud. You choose the operating system, CPU, memory, and storage, and pay for what you use.
+| Feature | EBS | S3 | EFS |
+|---|---|---|---|
+| Storage | Block | Object | File |
+| Usage | EC2 disk | Files and backups | Shared files |
+| Access | Attached to EC2 | API / Internet | Multiple EC2 instances |
+| Example | OS, Database | Images, PDFs | Shared application files |
 
-- **AMI:** a template with the operating system and software used to launch an instance.
-- **Instance type:** the hardware size, for example general purpose (t3, m5), compute optimized (c5), or memory optimized (r5).
-- **Key pair:** used to connect to a Linux instance over SSH.
-- **Security group:** a virtual firewall that controls inbound and outbound traffic for an instance.
-- **EBS volume:** the disk attached to the instance (see the EBS section above).
+---
 
-### Pricing models
-- **On-Demand:** pay per second or hour, no commitment.
-- **Reserved Instances / Savings Plans:** commit for 1 or 3 years at a lower price.
-- **Spot:** unused capacity at a big discount, but AWS can take it back.
+## 2. EC2 (Elastic Compute Cloud)
 
-### Stop vs terminate
-- **Stop:** the instance shuts down, and the EBS volume and its data stay.
-- **Terminate:** the instance is deleted, and the root EBS volume is deleted by default.
+EC2 provides virtual servers in AWS Cloud. You can select the operating system, CPU, RAM and storage.
+
+### Important EC2 Components
+
+- **AMI:** Template used to launch an EC2 instance.
+- **Instance Type:** Defines CPU and memory capacity.
+- **Key Pair:** Used to securely connect to Linux instances through SSH.
+- **Security Group:** Virtual firewall controlling inbound and outbound traffic.
+- **EBS Volume:** Storage attached to an EC2 instance.
+
+### EC2 Instance Families
+
+| Family | Purpose |
+|---|---|
+| T3 | General purpose / Burstable |
+| M5 | General purpose |
+| C5 | Compute optimized |
+| R5 | Memory optimized |
+
+### EC2 Pricing Models
+
+1. **On-Demand:** Pay for the compute capacity you use without long-term commitment.
+2. **Reserved Instances:** Commit for 1 or 3 years for discounted pricing.
+3. **Savings Plans:** Commit to a consistent usage amount for lower prices.
+4. **Spot Instances:** Use spare AWS capacity at discounted prices; instances can be interrupted.
+
+### Stop vs Terminate
+
+| Stop | Terminate |
+|---|---|
+| Instance is shut down | Instance is deleted |
+| EBS data remains | Root EBS volume is deleted by default |
+| Can start again | Cannot restart the same instance |
+| No instance compute charge while stopped | No instance compute charge after termination |
+
+### Important Points
+- EC2 is used to host applications and websites.
+- Security Groups control network traffic.
+- EBS provides persistent block storage.
+- AMI helps create new EC2 instances.
+
+---
+
+## AWS Learning Progress
+
+- [x] EBS
+- [x] EC2
+- [ ] S3
+- [ ] IAM
+- [ ] VPC
+- [ ] Load Balancer
+- [ ] Auto Scaling
+- [ ] RDS
+- [ ] Route 53
